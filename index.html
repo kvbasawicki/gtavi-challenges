@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI challenges checklist</title>
+<meta name="claude:search" content="A GTA VI challenges checklist styled like the game's Progress / Challenges menu: purple gradient, palm silhouettes, category tabs with L1/R1, and a grid of icon tiles, four per row. Select a challenge to see its in-game description, a completed checkbox, a short how-to guide, community tips and video links. Tracks progress toward 70 of 80 challenges for 100%.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f6eefc;--mut:#cdb7d8;--dim:#a68bb4;--tile:#3b2149;--tile2:#2f1a3b;--pink:#ff4f9a;--teal:#4fe6d6;--gold:#e9bb8c;--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;background:linear-gradient(165deg,#3a1f48 0%,#553061 38%,#7b4977 72%,#8c5888 100%) fixed;overflow-x:clip}
+.cond{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+button{font:inherit;color:inherit}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.palm{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.palm img{position:absolute;opacity:.3}
+.palm .p1{width:min(80vw,1100px);right:-12vw;top:-14vh;transform:rotate(-12deg)}
+.app{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:clamp(16px,3vw,40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="palm" aria-hidden="true"><img src="m/palm.png" alt="" class="p1"></div>
+<div class="app">
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.crumb{margin:0;font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1}
+.crumb span{color:rgba(255,255,255,.5)}
+.crumb i{font-style:normal;color:rgba(255,255,255,.5);margin:0 .25em}
+.overall{display:flex;align-items:baseline;gap:12px;font-size:17px;font-weight:600;white-space:nowrap;color:rgba(255,255,255,.6)}
+.sync{font:500 13px Figtree,sans-serif;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.5);margin-left:6px}.sync.on{color:var(--teal)}
+.io{display:flex;gap:4px;margin-left:8px}.io button{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.15);color:rgba(255,255,255,.8);font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;cursor:pointer;min-height:32px}.io button:hover{border-color:#fff;color:#fff}
+@media(max-width:700px){.overall{flex-wrap:wrap;white-space:normal}.io{margin-left:0}}
+.overall b{font-size:24px;font-weight:700;color:#fff}
+.obar{width:180px;height:8px;background:rgba(0,0,0,.3);position:relative}
+.obar div{height:100%;background:linear-gradient(90deg,var(--pink),var(--gold))}
+.obar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;text-decoration:none}
+.tabs{display:flex;align-items:center;gap:6px;margin-top:18px}
+.key{flex:none;height:34px;min-width:40px;padding:0 6px;border:2px solid rgba(255,255,255,.7);border-radius:8px 8px 8px 8px;background:rgba(0,0,0,.25);font-weight:700;font-size:17px;cursor:pointer;line-height:1}
+.tl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.tab{flex:none;height:40px;padding:0 16px;border:0;background:none;font-weight:600;font-size:21px;cursor:pointer;color:rgba(255,255,255,.82);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);position:relative}
+.tab small{display:none}
+.tab[aria-selected=true]{background:#f4eef7;color:#1d0f26}
+.tab[aria-selected=true] small{color:#6e4f7c}
+.tab:hover{background:rgba(255,255,255,.18)}.tab[aria-selected=true]:hover{background:#fff}
+.bar2{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px;color:var(--mut);font-size:14px}
+.fl{display:flex;gap:2px;background:rgba(0,0,0,.22);padding:3px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.fl button{flex:none;white-space:nowrap;border:0;background:none;padding:6px 12px;cursor:pointer;font-weight:600;font-size:17px;color:rgba(255,255,255,.7);min-height:36px}
+.fl button[aria-pressed=true]{background:rgba(255,255,255,.9);color:#21112b}
+.hint{margin-left:auto}
+.hint kbd{font:600 12px Figtree,sans-serif;border:1px solid var(--line);padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.2)}
+@media(max-width:700px){.hint{display:none}.tab{font-size:20px;padding:0 14px}.crumb{font-size:27px}.obar{width:90px}.sync{font:500 13px Figtree,sans-serif;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.5);margin-left:6px}.sync.on{color:var(--teal)}
+.io{display:flex;gap:4px;margin-left:8px}.io button{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.15);color:rgba(255,255,255,.8);font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;cursor:pointer;min-height:32px}.io button:hover{border-color:#fff;color:#fff}
+@media(max-width:700px){.overall{flex-wrap:wrap;white-space:normal}.io{margin-left:0}}
+.overall b{font-size:28px}}
+</style>
+<header class="top">
+ <h1 class="crumb cond"><span>Progress</span><i>/</i>Challenges</h1>
+ <div class="overall cond"><span><b id="otot">0</b> / 80 completed</span><span id="ogoal"></span><span class="sync" id="sync">Saved in this browser</span><span class="io"><button id="expBtn">Export</button><button id="impBtn">Import</button></span></div>
+</header>
+<nav class="tabs" aria-label="Categories">
+ <div class="tl" id="tabs" role="tablist"></div>
+</nav>
+
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(24px,6vw,110px);margin-top:30px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--tile);cursor:pointer;outline:4px solid transparent;outline-offset:-4px;transition:background .15s,transform .15s}
+.tile:hover{background:#472a57}
+.tile[aria-selected=true]{outline:5px solid #fff;outline-offset:-1px;background:#472a57}
+.tile svg{width:100%;height:100%;display:block}
+.tlab{position:absolute;left:4px;right:4px;bottom:5px;font:600 13px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.tile[aria-selected=true] .tlab{color:#fff}
+@media(max-width:600px){.tlab{font-size:10.5px;bottom:3px}}
+.rk{position:absolute;left:8px;top:8px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid #ffb070}
+.tile.done svg{filter:grayscale(1) brightness(.5)}
+.tile.done{background:#2b1934}
+.tile.done .tlab{color:rgba(255,255,255,.4)}
+.tile.done::after{content:"";position:absolute;top:7px;right:7px;width:24px;height:24px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1336' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.tile.dimmed{opacity:.35}
+.tile .sk{position:absolute;left:7px;top:7px;width:9px;height:9px;border-radius:50%;background:#ffb070}
+.count{margin-top:16px;font-size:26px;font-weight:500;color:rgba(255,255,255,.85);display:flex;gap:18px;align-items:baseline}
+.count span{color:rgba(255,255,255,.5)}
+.hide{margin-left:auto;border:0;background:none;color:rgba(255,255,255,.55);font:600 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;padding:6px 0;min-height:36px}.hide[aria-pressed=true]{color:#fff}
+.count em{font-style:normal;font-size:16px;color:var(--mut);font-family:Figtree,sans-serif;text-transform:none}
+.cbar{height:5px;background:rgba(0,0,0,.25);margin-top:10px}
+.cbar div{height:100%;background:#fff;transition:width .3s}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mut);background:rgba(0,0,0,.15)}
+@media(max-width:900px){.main{grid-template-columns:1fr}.grid{gap:7px}}
+.count>*{white-space:nowrap}@media(max-width:600px){.count{font-size:22px}.count em{display:none}}
+</style>
+<main class="main">
+ <section aria-label="Challenges">
+  <div class="grid" id="grid" role="listbox" aria-label="Challenges in category"></div>
+  <div class="count cond"><div><b id="selno">1</b> <span>/</span> <span id="ofn">10</span></div><em id="cdone"></em><button id="hide" class="hide" aria-pressed="false">Hide completed</button></div>
+  <div class="cbar"><div id="cbar"></div></div>
+ </section>
+
+<style>
+.panel{position:sticky;top:20px;padding-top:30px}
+.ptag{font-size:18px;font-weight:600;color:rgba(255,255,255,.55)}
+.ptitle{margin:2px 0 0;font-weight:700;font-size:clamp(32px,3.6vw,46px);line-height:1;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,.35)}
+.pdesc{font-size:clamp(18px,1.5vw,21px);line-height:1.45;margin:18px 0 0;color:#f3e9f8}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
+.tg{font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.tg.auto{color:var(--teal)}.tg.rec{color:#ffb070}.tg.skip{color:#ffb070}
+.comp{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:12px 0;border-bottom:2px solid rgba(255,255,255,.35);width:100%;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;text-align:left}
+.comp b{font:700 23px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:rgba(255,255,255,.75)}
+.cb{width:30px;height:30px;border:3px solid rgba(255,255,255,.75);display:grid;place-items:center;flex:none}
+.comp[aria-pressed=true] b{color:#fff}
+.comp[aria-pressed=true] .cb{background:#fff;border-color:#fff}
+.comp[aria-pressed=true] .cb::after{content:"";width:9px;height:17px;border:solid #2a1336;border-width:0 3.5px 3.5px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.more{margin-top:18px;border:0;background:none;padding:8px 0;cursor:pointer;font-weight:700;font-size:18px;color:rgba(255,255,255,.7);min-height:40px}.more:hover{color:#fff}.more::after{content:" ▾"}.more[aria-expanded=true]::after{content:" ▴"}
+.sec{margin-top:18px}
+.sec h3{margin:0 0 8px;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.6)}
+.with{display:flex;flex-wrap:wrap;gap:8px}
+.with button{border:2px solid rgba(255,255,255,.4);background:rgba(0,0,0,.15);padding:4px 12px;cursor:pointer;font:600 17px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;min-height:36px}
+.with button:hover{border-color:#fff}
+.with button.ok{border-color:var(--teal);color:var(--teal)}
+.how{margin:0;padding-left:20px;color:#efe4f6}
+.how li{margin:5px 0}
+.tip{padding:10px 14px;background:rgba(20,6,28,.35);border-left:3px solid var(--pink);margin-top:8px;font-size:15.5px;color:#f0e5f6}
+.tip i{display:block;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#ff9cc6;font-style:normal}
+.tip.op{border-left-color:var(--teal)}.tip.op i{color:var(--teal)}
+.tip.warn{border-left-color:#ffb070}.tip.warn i{color:#ffb070}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.mc{flex:none;width:210px;position:relative;aspect-ratio:16/9;background:#000;display:block;color:#fff;text-decoration:none;border:0;padding:0;cursor:pointer;overflow:hidden}
+.mc img{width:100%;height:100%;object-fit:cover;display:block}
+.mc .lb{position:absolute;inset:auto 0 0 0;padding:20px 10px 7px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:12.5px;font-weight:700;text-align:left;line-height:1.3}
+.mc .pl{position:absolute;top:40%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.mc .pl::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.mc.ph{background:repeating-linear-gradient(135deg,#3a1f48 0 12px,#33193f 12px 24px);display:grid;place-items:center;text-align:center;padding:10px;font-size:13px;font-weight:700}
+.mc.ph small{display:block;color:var(--teal)}
+@media(max-width:900px){.panel{position:static;padding-top:6px}}
+</style>
+ <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<style>
+.gen{margin-top:60px}.gen summary{cursor:pointer;font-weight:700;font-size:20px;color:rgba(255,255,255,.6);letter-spacing:.04em;padding:6px 0}.gen summary:hover{color:#fff}
+.notes{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.note{background:rgba(20,6,28,.3);padding:14px 16px;font-size:14.5px;color:#eadcf2}
+.note b{display:block;font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--gold);margin-bottom:3px}
+.note small{display:block;color:var(--dim);margin-top:5px}
+footer{margin-top:24px;color:rgba(255,255,255,.45);font-size:12.5px;max-width:90ch}
+#lbx{position:fixed;inset:0;background:rgba(15,4,20,.94);display:none;align-items:center;justify-content:center;z-index:20;padding:16px;flex-direction:column;gap:12px}
+#lbx.on{display:flex}#lbx img{max-width:100%;max-height:80vh}#lbx p{margin:0;text-align:center}
+#lbxX{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+</style>
+<details class="gen"><summary class="cond">General tips</summary><section class="notes" aria-label="General tips">
+ <div class="note" style="grid-column:1/-1"><b>▲ Which 10 to leave out</b>It’s subjective and depends on your strengths and weaknesses. These are the usual recommendations because they need very precise execution or good RNG: Helipad Flyovers, Train Jump, Double Hole In One, 8-Ball Break, Train Landing, Cop Tow, Rally Winner, Triple Bank, Stick Up Spree, Pro Angler, Legendary Hunter, Pro Marksman. They’re marked with an orange ▲ on the tiles.</div>
+ <div class="note"><b>How it works</b>80 challenges, 10 per category, all available from the start. Any 50 unlock One Last Thing; 70 count for 100%, so skip the 10 worst.<small>Progress › Challenges in game</small></div>
+ <div class="note"><b>Settings first</b>Gameplay → 25/25 turn on reduced vehicle damage. UI → progress notifications → turn everything on (44/52).<small>OP · AmbitionShadow</small></div>
+ <div class="note"><b>“In a day” = 24 h</b>The countdown starts when the challenge starts, not at midnight. Sleep to midnight first if you want the full day.<small>WelpNovi, Well-He</small></div>
+ <div class="note"><b>Save &amp; reload: probably not</b>Didn’t work for pool, races or golf (OP, Ok_Mobile3194, lq66). ThePickledPickle says it worked for Pro Marksman.<small>Don’t count on it</small></div>
+ <div class="note"><b>High Contrast Shaders</b>Settings → Display → 12/12. Shades targets and animals red: great for hunting and shooting ranges.<small>OP, Actual-Ad7224</small></div>
+ <div class="note"><b>Stunt jumps aren’t challenges</b>Not needed for 100%. All of them pay ~40k; 130 normal jumps give the Berserker Sanchez.<small>OP</small></div>
+</section></details>
+<footer>Icons are original drawings of the same objects, not the game’s artwork. Challenge names and descriptions as listed in the game. “How to” notes summarise the <a href="https://www.powerpyx.com/gta-6-all-challenges-guide/">PowerPyx challenges guide</a>. Tips, videos and photos from u/AmbitionShadow’s <a href="https://www.reddit.com/r/Trophies/comments/1yf8fyz/grand_theft_auto_vi_70_challenges_guide/">r/Trophies post</a> and its comments; videos play on Reddit. <a href="https://youtu.be/eoAadkSk4ck">YouTube guide</a>.</footer>
+<style>
+#dlg{position:fixed;inset:0;z-index:30;background:rgba(15,4,20,.8);display:none;place-items:center;padding:16px}
+#dlg.on{display:grid}
+#dlg .db{width:min(520px,100%);background:#2b1636;border:1px solid rgba(255,255,255,.2);padding:22px}
+#dlg h2{margin:0 0 6px;font:700 28px "Barlow Condensed",sans-serif;text-transform:uppercase}
+#dlg p{margin:0 0 12px;color:var(--mut);font-size:15px}
+#dlg textarea{width:100%;height:96px;background:#1a0c22;color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px;font:15px/1.4 ui-monospace,Menlo,monospace;resize:vertical;word-break:break-all}
+#dlg .row{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap}
+#dlg .msg{margin-right:auto;font-size:14px;color:var(--teal)}
+#dlg .msg.err{color:#ffb070}
+#dlg button{border:0;padding:10px 18px;font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;min-height:44px}
+#dlg .pri{background:#fff;color:#21112b}#dlg .sec2{background:rgba(255,255,255,.12);color:#fff}
+</style>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="db">
+ <h2 id="dlgT"></h2><p id="dlgP"></p>
+ <textarea id="dlgTx" spellcheck="false" aria-label="Progress code"></textarea>
+ <div class="row"><span class="msg" id="dlgM"></span><button class="sec2" id="dlgC">Close</button><button class="pri" id="dlgA"></button></div>
+</div></div>
+<div id="lbx" role="dialog" aria-modal="true" aria-label="Photo preview"><button id="lbxX" aria-label="Close">×</button><img id="lbxI" alt=""><p id="lbxP"></p></div>
+<script>
+{
+const GLY={"crosshair": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\" /> <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\" /> <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\" /> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\" />", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\" /> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\" /> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\" /> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\" /> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\" /> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\" /> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\" /> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\" />", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\" /> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\" /> <path d=\"m22 2-1.5 1.5\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "car-front": "<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /> <path d=\"M7 14h.01\" /> <path d=\"M17 14h.01\" /> <rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /> <path d=\"M5 18v2\" /> <path d=\"M19 18v2\" />", "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />", "skull": "<path d=\"m12.5 17-.5-1-.5 1h1z\" /> <path d=\"M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z\" /> <circle cx=\"15\" cy=\"12\" r=\"1\" /> <circle cx=\"9\" cy=\"12\" r=\"1\" />", "binoculars": "<path d=\"M10 10h4\" /> <path d=\"M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3\" /> <path d=\"M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z\" /> <path d=\"M 22 16 L 2 16\" /> <path d=\"M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z\" /> <path d=\"M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3\" />", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "spray-can": "<path d=\"M3 3h.01\" /> <path d=\"M7 5h.01\" /> <path d=\"M11 7h.01\" /> <path d=\"M3 7h.01\" /> <path d=\"M7 9h.01\" /> <path d=\"M3 11h.01\" /> <rect width=\"4\" height=\"4\" x=\"15\" y=\"5\" /> <path d=\"m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2\" /> <path d=\"m13 14 8-2\" /> <path d=\"m13 19 8-2\" />", "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "vault": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 7.9 2.7 2.7\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 10.6 2.7-2.7\" /> <circle cx=\"7.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 16.1 2.7-2.7\" /> <circle cx=\"16.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 13.4 2.7 2.7\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /> <path d=\"M15 18H9\" /> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /> <circle cx=\"17\" cy=\"18\" r=\"2\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" />", "hand-coins": "<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" /> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 16 6 6\" /> <circle cx=\"16\" cy=\"9\" r=\"2.9\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "scan-eye": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <circle cx=\"12\" cy=\"12\" r=\"1\" /> <path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\" />", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> <path d=\"M10 6h4\" /> <path d=\"M10 10h4\" /> <path d=\"M10 14h4\" /> <path d=\"M10 18h4\" />", "wallet-cards": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2\" /> <path d=\"M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "shell": "<path d=\"M14 11a2 2 0 1 1-4 0 4 4 0 0 1 8 0 6 6 0 0 1-12 0 8 8 0 0 1 16 0 10 10 0 1 1-20 0 11.93 11.93 0 0 1 2.42-7.22 2 2 0 1 1 3.16 2.44\" />", "train-front": "<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\" /> <path d=\"m9 15-1-1\" /> <path d=\"m15 15 1-1\" /> <path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\" /> <path d=\"m8 19-2 3\" /> <path d=\"m16 19 2 3\" />", "gem": "<path d=\"M6 3h12l4 6-10 13L2 9Z\" /> <path d=\"M11 3 8 9l4 13 4-13-3-6\" /> <path d=\"M2 9h20\" />", "ship-wheel": "<circle cx=\"12\" cy=\"12\" r=\"8\" /> <path d=\"M12 2v7.5\" /> <path d=\"m19 5-5.23 5.23\" /> <path d=\"M22 12h-7.5\" /> <path d=\"m19 19-5.23-5.23\" /> <path d=\"M12 14.5V22\" /> <path d=\"M10.23 13.77 5 19\" /> <path d=\"M9.5 12H2\" /> <path d=\"M10.23 10.23 5 5\" /> <circle cx=\"12\" cy=\"12\" r=\"2.5\" />", "route": "<circle cx=\"6\" cy=\"19\" r=\"3\" /> <path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" /> <circle cx=\"18\" cy=\"5\" r=\"3\" />", "tower-control": "<path d=\"M18.2 12.27 20 6H4l1.8 6.27a1 1 0 0 0 .95.73h10.5a1 1 0 0 0 .96-.73Z\" /> <path d=\"M8 13v9\" /> <path d=\"M16 22v-9\" /> <path d=\"m9 6 1 7\" /> <path d=\"m15 6-1 7\" /> <path d=\"M12 6V2\" /> <path d=\"M13 2h-2\" />", "id-card": "<path d=\"M16 10h2\" /> <path d=\"M16 14h2\" /> <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" /> <circle cx=\"9\" cy=\"11\" r=\"2\" /> <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\" /> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\" /> <circle cx=\"15\" cy=\"5\" r=\"1\" /> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\" />", "waves": "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" /> <path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" /> <path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />", "dumbbell": "<path d=\"M14.4 14.4 9.6 9.6\" /> <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" /> <path d=\"m21.5 21.5-1.4-1.4\" /> <path d=\"M3.9 3.9 2.5 2.5\" /> <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" />", "biceps-flexed": "<path d=\"M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1\" /> <path d=\"M15 14a5 5 0 0 0-7.584 2\" /> <path d=\"M9.964 6.825C8.019 7.977 9.5 13 8 15\" />", "heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\" />", "shopping-basket": "<path d=\"m15 11-1 9\" /> <path d=\"m19 11-4-7\" /> <path d=\"M2 11h20\" /> <path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\" /> <path d=\"M4.5 15.5h15\" /> <path d=\"m5 11 4-7\" /> <path d=\"m9 11 1 9\" />", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\" /> <path d=\"M8.12 8.12 12 12\" /> <path d=\"M20 4 8.12 15.88\" /> <circle cx=\"6\" cy=\"18\" r=\"3\" /> <path d=\"M14.8 14.8 20 20\" />", "palette": "<circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\" />", "shirt": "<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z\" />", "paint-roller": "<rect width=\"16\" height=\"6\" x=\"2\" y=\"2\" rx=\"2\" /> <path d=\"M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2\" /> <rect width=\"4\" height=\"6\" x=\"8\" y=\"16\" rx=\"1\" />", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\" /> <circle cx=\"7\" cy=\"17\" r=\"2\" /> <path d=\"M9 17h6\" /> <circle cx=\"17\" cy=\"17\" r=\"2\" />", "piggy-bank": "<path d=\"M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z\" /> <path d=\"M2 9v1c0 1.1.9 2 2 2h1\" /> <path d=\"M16 11h.01\" />", "volleyball": "<path d=\"M11.1 7.1a16.55 16.55 0 0 1 10.9 4\" /> <path d=\"M12 12a12.6 12.6 0 0 1-8.7 5\" /> <path d=\"M16.8 13.6a16.55 16.55 0 0 1-9 7.5\" /> <path d=\"M20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10\" /> <path d=\"M6.3 3.8a16.55 16.55 0 0 0 1.9 11.5\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />", "goal": "<path d=\"M12 13V2l8 4-8 4\" /> <path d=\"M20.561 10.222a9 9 0 1 1-12.55-5.29\" /> <path d=\"M8.002 9.997a5 5 0 1 0 8.9 2.02\" />", "disc-3": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M6 12c0-1.7.7-3.2 1.8-4.2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M18 12c0 1.7-.7 3.2-1.8 4.2\" />", "map-pinned": "<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0\" /> <circle cx=\"12\" cy=\"8\" r=\"2\" /> <path d=\"M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712\" />", "flag-triangle-right": "<path d=\"M7 22V2l10 5-10 5\" />", "circle-dot": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"1\" />", "trophy": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" /> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" /> <path d=\"M4 22h16\" /> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" /> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" /> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" />", "aperture": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m14.31 8 5.74 9.94\" /> <path d=\"M9.69 8h11.48\" /> <path d=\"m7.38 12 5.74-9.94\" /> <path d=\"M9.69 16 3.95 6.06\" /> <path d=\"M14.31 16H2.83\" /> <path d=\"m16.62 12-5.74 9.94\" />", "flag-triangle-left": "<path d=\"M17 22V2L7 7l10 5\" />", "turtle": "<path d=\"m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4h4Z\" /> <path d=\"M4.82 7.9 8 10\" /> <path d=\"M15.18 7.9 12 10\" /> <path d=\"M16.93 10H20a2 2 0 0 1 0 4H2\" />", "fish": "<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z\" /> <path d=\"M18 12v.5\" /> <path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\" /> <path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\" /> <path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\" /> <path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\" />", "medal": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "fish-symbol": "<path d=\"M2 16s9-15 20-4C11 23 2 8 2 8\" />", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" />", "paw-print": "<circle cx=\"11\" cy=\"4\" r=\"2\" /> <circle cx=\"18\" cy=\"8\" r=\"2\" /> <circle cx=\"20\" cy=\"16\" r=\"2\" /> <path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z\" />", "anchor": "<path d=\"M12 22V8\" /> <path d=\"M5 12H2a10 10 0 0 0 20 0h-3\" /> <circle cx=\"12\" cy=\"5\" r=\"3\" />", "feather": "<path d=\"M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z\" /> <path d=\"M16 8 2 22\" /> <path d=\"M17.5 15H9\" />", "gauge": "<path d=\"m12 14 4-4\" /> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />", "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\" />", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\" /> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" />", "x-bullet": "<path d=\"M10 21V10.5C10 7 12 3 12 3s2 4 2 7.5V21z\"/><path d=\"M10 17.5h4\"/><path d=\"M9 21h6\"/>", "x-knuckles": "<circle cx=\"5.5\" cy=\"8.5\" r=\"2.3\"/><circle cx=\"10.2\" cy=\"8\" r=\"2.3\"/><circle cx=\"14.9\" cy=\"8\" r=\"2.3\"/><circle cx=\"19.5\" cy=\"8.6\" r=\"2.2\"/><path d=\"M3.5 10.5c0 4 2.5 6.5 6 6.5h5c3.5 0 6-2.5 6-6\"/><path d=\"M8 17l-1 3.5M16 17l1 3.5\"/>", "x-grenade": "<circle cx=\"11\" cy=\"14.5\" r=\"6.5\"/><path d=\"M8.5 8.5V6h5v2.5\"/><path d=\"M13.5 6.5c3.5-.5 6 1.5 6 5\"/><circle cx=\"7.5\" cy=\"4.5\" r=\"1.6\"/><path d=\"M4.6 14.5h12.8\"/>", "x-zzz": "<path d=\"M3 13h6l-6 7h6\"/><path d=\"M11 6.5h5l-5 6h5\"/><path d=\"M17.5 2h4l-4 4.5h4\"/>", "x-molotov": "<path d=\"M10 21h4a1 1 0 0 0 1-1v-8l-1.2-2V7h-3.6v3L9 12v8a1 1 0 0 0 1 1z\"/><path d=\"M9 15h6\"/><path d=\"M12 7c-2-1.5-1.2-3.6.3-5 .2 1.6 2 2 1.1 4.5\"/>", "x-revolver": "<path d=\"M7 7h14v3.2H9.5\"/><path d=\"M7 7v4.5l-1.8 1\"/><path d=\"M5.2 12.5 3 20h4l1.8-6\"/><circle cx=\"11.5\" cy=\"12.2\" r=\"2.2\"/><path d=\"M8.8 14c.3 1.6 1.4 2.3 2.7 2.3\"/>", "x-scope": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 2v5M12 17v5M2 12h5M17 12h5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "x-dynamite": "<rect x=\"3.5\" y=\"9\" width=\"5\" height=\"12\" rx=\"1\"/><rect x=\"9.5\" y=\"9\" width=\"5\" height=\"12\" rx=\"1\"/><rect x=\"15.5\" y=\"9\" width=\"5\" height=\"12\" rx=\"1\"/><path d=\"M3 15h18\"/><path d=\"M12 9c0-3 2-5 5-6\"/>", "x-pricetag": "<path d=\"M3 12.5V4.5A1.5 1.5 0 0 1 4.5 3h8l8.5 8.5-9.5 9.5z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.3\"/><path d=\"M13.8 10.2c-.8-.8-2.6-.6-2.8.6-.3 1.5 3 1.3 2.8 3-.2 1.2-2 1.4-2.9.5M12.4 9.2l-.2.8M12.1 15l-.2.8\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "x-cartrunk": "<path d=\"M3 17v-4l2.5-4.5h7L15 13h5a1 1 0 0 1 1 1v3\"/><path d=\"M15 13l3.5-7\"/><circle cx=\"7\" cy=\"17.5\" r=\"2\"/><circle cx=\"17\" cy=\"17.5\" r=\"2\"/><path d=\"M9 17.5h6\"/>", "x-bandana": "<path d=\"M3.5 9.5h17L12 21z\"/><path d=\"M3.5 9.5 2 6.5M20.5 9.5 22 6.5\"/><path d=\"M8 13.5l4 3 4-3\"/><path d=\"M8.5 4.5c1-1.5 6-1.5 7 0\"/>", "x-towhook": "<path d=\"M12 2.5v7\"/><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"3.5\" rx=\"1\"/><path d=\"M12 9.5c-3.5 0-5.5 2.6-5.5 5.6a5.5 5.5 0 0 0 11 0\"/><path d=\"M17.5 15.1l-2-1.6\"/>", "x-moneybag": "<path d=\"M9 3.5h6l-1.8 3.2c4.3 1.6 6.8 5.6 6.8 9.3A4.5 4.5 0 0 1 15.5 20.5h-7A4.5 4.5 0 0 1 4 16c0-3.7 2.5-7.7 6.8-9.3z\"/><path d=\"M14 11.2c-.6-.8-3.8-1-3.9.7-.1 1.9 4.1 1.1 4 3.1-.1 1.7-3.3 1.6-4.2.6M12 9.5v1M12 16.6v1\"/>", "flower": "<circle cx=\"12\" cy=\"12\" r=\"3\" /> <path d=\"M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5\" /> <path d=\"M12 7.5V9\" /> <path d=\"M7.5 12H9\" /> <path d=\"M16.5 12H15\" /> <path d=\"M12 16.5V15\" /> <path d=\"m8 8 1.88 1.88\" /> <path d=\"M14.12 9.88 16 8\" /> <path d=\"m8 16 1.88-1.88\" /> <path d=\"M14.12 14.12 16 16\" />", "building": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" /> <path d=\"M9 22v-4h6v4\" /> <path d=\"M8 6h.01\" /> <path d=\"M16 6h.01\" /> <path d=\"M12 6h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 10h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M8 14h.01\" />", "lock-open": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />", "x-snorkel": "<rect x=\"2.5\" y=\"8\" width=\"14\" height=\"7.5\" rx=\"3\"/><path d=\"M9.5 8v7.5\"/><path d=\"M20 3v10.5a4 4 0 0 1-4 4h-2\"/><path d=\"M18.5 3h3\"/>", "x-chest": "<path d=\"M3 11h18v9H3z\"/><path d=\"M3 11V8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3\"/><rect x=\"10.3\" y=\"9.5\" width=\"3.4\" height=\"4.2\" rx=\".6\"/><circle cx=\"6\" cy=\"3.2\" r=\"1\"/><circle cx=\"18.5\" cy=\"2.8\" r=\"1.2\"/>", "pin": "<path d=\"M12 17v5\" /> <path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" />", "x-helipad": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 7.5v9M15 7.5v9M9 12h6\"/>", "x-sneaker": "<path d=\"M2.5 18.5V12l5-3.5 2.5 2.5 3-1 1.5 2.5c4 0 7 1.8 7 5v1z\"/><path d=\"M2.5 16h19\"/><path d=\"M9 11.2l1.3 1.3M11.2 10.2l1.3 1.3\"/>", "x-helmet": "<path d=\"M3 15c0-5.5 4-9.5 9.5-9.5 4.5 0 8.5 3 8.5 7.5 0 1.5-1 2.5-2.5 2.5z\"/><path d=\"M8 7.5l2.5 4M12.5 5.5l1 5.5M17 7l-1.5 4\"/><path d=\"M6.5 15l3 5.5h3L16 15\"/>", "x-goggles": "<path d=\"M2.5 12c0-2.2 1.8-3.5 4.5-3.5s4 1.3 4 3.5-1.6 3.5-4 3.5-4.5-1.3-4.5-3.5z\"/><path d=\"M13 12c0-2.2 1.3-3.5 4-3.5s4.5 1.3 4.5 3.5-2 3.5-4.5 3.5-4-1.3-4-3.5z\"/><path d=\"M11 11.5h2\"/><path d=\"M2.5 11.5C1 10 1.5 7.5 4 6.5M21.5 11.5c1.5-1.5 1-4-1.5-5\"/>", "x-kettlebell": "<path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/><path d=\"M6.5 13a5.5 5.5 0 1 0 11 0 5.5 5.5 0 0 0-1-3H7.5a5.5 5.5 0 0 0-1 3z\"/><path d=\"M10 15.5h4\"/>", "watch": "<circle cx=\"12\" cy=\"12\" r=\"6\" /> <polyline points=\"12 10 12 12 13 13\" /> <path d=\"m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05\" /> <path d=\"m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05\" />"};
+const IC={"speedkills": ["x-bullet", 1], "melee": ["x-knuckles", 0], "explosive": ["x-grenade", 0], "headshots": ["crosshair", 0], "driveby": ["x-bullet", 2], "unalerted": ["x-zzz", 0], "incendiary": ["x-molotov", 1], "revolver": ["x-revolver", 0], "longrange": ["x-scope", 1], "highexp": ["x-dynamite", 1], "mug5": ["wallet", 0], "stickups": ["x-pricetag", 0], "carjack3": ["spray-can", 0], "mugging": ["banknote", 0], "copcar": ["star", 2], "copweapon": ["x-cartrunk", 0], "stickup": ["x-bandana", 1], "coptow": ["x-towhook", 0], "carjspree": ["spray-can", 1], "carjpro": ["x-moneybag", 2], "waink": ["flower", 0], "sky": ["building", 0], "cards": ["wallet-cards", 0], "encyclo": ["lock-open", 0], "uwdisc": ["x-snorkel", 0], "rail": ["train-front", 0], "underwater": ["x-chest", 0], "blackhole": ["ship-wheel", 0], "roadtrip": ["pin", 2], "helipad": ["x-helipad", 1], "gym": ["id-card", 0], "foot": ["x-sneaker", 0], "procyc": ["x-helmet", 0], "proswim": ["x-goggles", 0], "balanced": ["x-kettlebell", 0], "strength": ["dumbbell", 0], "cardio": ["watch", 0], "waning": ["x-sneaker", 1], "tequesta": ["x-goggles", 1], "southwind": ["x-helmet", 1], "modder5": ["wrench", 0], "grocery": ["shopping-basket", 0], "wellarmed": ["crosshair", 0], "groomed": ["scissors", 0], "stylish": ["palette", 0], "dressed": ["shirt", 0], "customride": ["paint-roller", 0], "heavy": ["shield-alert", 0], "serious": ["car", 0], "nestegg": ["piggy-bank", 0], "bballrookie": ["volleyball", 0], "golfrookie": ["flag", 1], "bballstreak": ["goal", 1], "poolstreak": ["disc-3", 0], "bballtour": ["map-pinned", 0], "golfpro": ["flag-triangle-right", 0], "triplebank": ["circle-dot", 0], "basket": ["trophy", 0], "8ball": ["aperture", 0], "holeinone": ["flag-triangle-left", 0], "gators": ["turtle", 0], "bigfish": ["fish", 0], "marksman1": ["medal", 0], "catch": ["fish-symbol", 0], "zoologist": ["binoculars", 0], "angler": ["fish", 1], "marksman": ["award", 0], "huntspree": ["paw-print", 1], "proangler": ["anchor", 0], "legend": ["feather", 0], "vehdisc": ["car-front", 0], "wheelie": ["bike", 0], "winstreak": ["trophy", 0], "throttled": ["gauge", 0], "drawbridge": ["landmark", 0], "topspeed": ["zap", 0], "trainland": ["plane", 0], "oceanarium": ["droplets", 0], "rally": ["flag", 0], "trainjump": ["train-front", 1]};
+const C='https://www.reddit.com/r/Trophies/comments/1yf8fyz/comment/';
+const V=(n,label,id)=>({t:'v',thumb:`m/v${n}.jpg`,label,url:C+id+'/'});
+const P=(label,file,thumb)=>({t:'p',label,thumb,url:'https://i.redd.it/'+file+'.jpeg'});
+const vid={
+ combat:V(1,'Incendiary + Long-Range Sniping','19trtxl0ymmv7'),
+ stick:V(2,'Stick Up Spree','19tru2kfvts8y'),
+ sky:V(3,'Skyscrapers','19tru9mljwcp1'),
+ run:V(4,'Waning Sands Run + Tequesta Swim','19truhe64j2gy'),
+ pool:V(5,'Pool Streak, Triple Bank, 8-Ball Break','19truvo7v15xh'),
+ angler:V(6,'Angler','19trvbvj9x2dh'),
+ veh:V(7,'Drawbridge · Train Jump · Train Landing · Oceanarium','19trvr8w45buq'),
+ marks:V(8,'Pro Marksman','19tu67rnw2h4x'),
+ mug:V(9,'Mugging Spree (easy way)','19tub5cnrfxoh'),
+ catch:V(10,'Catch of the Day','19tubosm0ecld'),
+ aero:V(11,'Aerobike near the Southwind start','19tugu6v5fpdw')
+};
+const ph={
+ p1:P('Photo 1: combat location','0q2ketlm566i1','m/foto1.jpg'),
+ p2:P('Photo 2: combat location','l094abnm566i1'),
+ p3:P('Photo 3: Port Gellhorn cop map','kcfkd2om566i1'),
+ p4:P('Photo 4: Rail Tour','oekjvlom566i1'),
+ p5:P('Photo 5: Road Trip (missing Bonanza!)','rnkml8pm566i1'),
+ p6:P('Photo 6: Balanced Workout','g9vtd0qm566i1'),
+ p7:P('Photo 7: Hunting Spree','g9ubcqqm566i1')
+};
+const OP='OP · AmbitionShadow';
+const T=(who,text,warn)=>({who,text,warn});
+
+const CATS=[
+ {k:'combat',n:'Combat',note:'Robbery locations and gang operations are the best playground here. If you die by the enemies or kill yourself with explosives, the gang operation respawns and isn’t on a timer (OP).'},
+ {k:'criminal',n:'Criminal',note:'Plan Stick Up Spree, Cop Weapon Theft and Cop Car Theft around police stations and fast vehicles. Avoid carjacking people during Carjacking Spree so you don’t get stars (OP).'},
+ {k:'exploration',n:'Exploration',note:'Half of these come with 100% collectibles. The real work is Rail Tour, Road Trip and the two underwater/helipad grinds.'},
+ {k:'fitness',n:'Fitness',note:'Pair the long-distance ones: Waning Sands Run feeds Foot Travel, Southwind Cycle feeds Pro Cyclist, Tequesta Swim feeds Pro Swimmer.'},
+ {k:'shopping',n:'Shopping',note:'All straightforward (OP). Hit Nest Egg ($1.5M in the bank) before spending big on the rest.'},
+ {k:'sports',n:'Sports',note:'Basketball and pool mostly come with 100%. The three minigolf ones go together; OP skipped all golf.'},
+ {k:'survival',n:'Survival',note:'Most of these follow from Cal’s fishing missions and Bret’s Target Decks.'},
+ {k:'vehicle',n:'Vehicle',note:'Drawbridge Jump, Train Landing, Oceanarium Jump and Train Jump are in OP’s 4-in-1 video.'}
+];
+
+const L=[
+// COMBAT
+{id:'speedkills',c:'combat',no:1,n:'Speed Kills',d:'Kill 3 enemies in under 30 seconds.',auto:1,h:['Practically unmissable: you fight big groups early in the story.']},
+{id:'melee',c:'combat',no:2,n:'Melee Combat',d:'Kill or knock out 5 enemies in a row using melee weapons without dying.',h:['Take a bat (or any melee weapon) from your trunk into a robbery location.','Wear body armor, then knock enemies out one by one. Hitting unaware enemies from stealth makes it even easier.']},
+{id:'explosive',c:'combat',no:3,n:'Explosive Combat',d:'Kill or injure 3 enemies with a single explosive.',auto:1,h:['Story missions in Chapters 4–5 have you hitting enemy vehicles full of people with rocket or grenade launchers.']},
+{id:'headshots',c:'combat',no:4,n:'Headshots',d:'Kill 4 enemies with headshots in a single use of combat focus.',h:['Boost Focus first (eat, drink, wash your face or shower).','Find a grouped-up robbery location and use a handgun in Focus. At Focus level 2 you get about 5 shots, so one miss is OK.']},
+{id:'driveby',c:'combat',no:5,n:'Drive-Bys',d:'Drive-by kill 5 enemies in under 1 minute without exiting your vehicle.',h:['It must be kills, so aim for the head. You can sit still in the car.','Drive into a robbery location, alert everyone and shoot from the seat. An SMG in the sidearm slot is easier than a pistol.']},
+{id:'unalerted',c:'combat',no:6,n:'Stealth Sniping',d:'Kill 7 unalerted enemies using a scoped sniper rifle without dying or being arrested.',h:['Kills only (leg shots don’t count), but they don’t need to be in a row. No dying or reloading a save.','Industrial Weed Grow robbery location, North Mariana County: a long building with spread-out enemies. Use a suppressor.'],t:[T(OP,'You can do that anywhere.')],w:['longrange']},
+{id:'incendiary',c:'combat',no:7,n:'Incendiary',d:'Kill or injure 5 enemies with fire damage in under 15 seconds.',m:[vid.combat,ph.p1,ph.p2],h:['Molotovs can’t be bought. Grab them from boxes at robbery locations, e.g. Manatee Motel (Grassrivers, Mariana County) in one of the rooms.','Nova Auto Junkyard (Grassrivers, Vice-Dale County) has Molotovs and lots of grouped enemies: sneak up and throw several fast.'],t:[T(OP,'Did most combat challenges at the spot in photos 1–2. The video also shows a Molotov location.')],w:['longrange','highexp']},
+{id:'revolver',c:'combat',no:8,n:'Revolver Headshots',d:'Kill 6 enemies with headshots using a revolver without reloading or switching weapons.',h:['All 6 bullets in the cylinder must be headshots. Use Focus and refill it with Adrenaline.','No time limit: you can holster it and finish at another location, as long as you don’t reload or switch guns.']},
+{id:'longrange',c:'combat',no:9,n:'Long-Range Sniping',d:'Kill 3 enemies in under 10 seconds with a scoped sniper rifle from 300 feet/91.5 meters.',m:[vid.combat,ph.p1,ph.p2],h:['Industrial Weed Grow again: three guards stand together inside the south gate where the roads split.','Climb the round towers on the northeast side for range and a clear view, then Focus and fire.'],t:[T(OP,'2-in-1 video with Incendiary.')],w:['unalerted','incendiary']},
+{id:'highexp',c:'combat',no:10,n:'High Explosive',d:'Kill or injure 8 enemies with explosives in under 20 seconds without taking damage.',h:['Unlikely in the story because you get shot while using explosives.','At a big robbery location, throw grenades or sticky bombs into groups, or use a grenade launcher (expanded Ammu-Nation stock) in Focus.']},
+// CRIMINAL
+{id:'mug5',c:'criminal',no:1,n:'Mugging',d:'Rob 5 pedestrians.',auto:1,h:['Aim at someone in public, or rob the crouching people inside a jewelry store or bank.']},
+{id:'stickups',c:'criminal',no:2,n:'Stick Ups',d:'Rob 3 stores in a day without dying or being arrested.',auto:1,h:['Same requirement as the Retail Therapy trophy: rob 3 stores back to back with your partner.'],w:['stickup']},
+{id:'carjack3',c:'criminal',no:3,n:'Carjacking',d:'Carjack 3 vehicles and take them to a Pay ‘n’ Spray in a day without dying or being arrested.',h:['Cars must be taken from drivers, not parked.','You can sell other cars in between, as long as 3 carjacked ones arrive within one in-game day.']},
+{id:'mugging',c:'criminal',no:4,n:'Mugging Spree',d:'Steal $500 in cash from pedestrians in a day without dying or being arrested.',m:[vid.mug],h:['Rob the people inside jewelry stores and banks while doing other robberies. Sleep to midnight first for the full day.'],t:[T('Kylerescutia','Find the douchebag guy on Vice Beach who challenges you to choke him out. After you put him to sleep, loot him for $1,000. Easy completion.'),T('Professional-Fee4547','I robbed 500 dollars from different pedestrians in one day and still didn’t get it.',1)]},
+{id:'copcar',c:'criminal',no:5,n:'Cop Car Theft',d:'Maintain a wanted level for 5 minutes in a stolen law enforcement motor vehicle.',m:[ph.p3],h:['Steal a police car in Vice City and just drive around city streets, turning before roadblocks.','Stay at 3 stars or lower: don’t hit pedestrians or shoot. If the stars go grey, slow down and let them catch up. It pops at 5 minutes; no need to escape.'],t:[T(OP,'Use the Port Gellhorn map (photo 3). After Cop Tow, make sure your map is flashing red and blue and try to have only two stars.')],w:['coptow','copweapon']},
+{id:'copweapon',c:'criminal',no:6,n:'Cop Weapon Theft',d:'Steal a weapon from the trunk of 5 different law enforcement vehicles without dying or being arrested.',m:[ph.p3],h:['Police stations (shield icon, e.g. Ambrosia; careful, fire stations have one too) have cars parked out front.','Slim Jim the side door (no alarm), open the trunk, take the shotgun/rifle, drop it, next car.']},
+{id:'stickup',c:'criminal',no:7,n:'Stick Up Spree',d:'Rob 2 stores in all 5 counties in under 20 minutes without dying or being arrested.',m:[vid.stick],h:['Just empty the register at restaurants or gas stations; no need to rob people or back rooms.','Fast bike loop: Ambrosia (Kelly) → Millport (Lummox) → Waning Sands (Leonard) → 2 in Vice City → Capri or Key Lento (Mariana). It pops when you leave the last area.'],t:[T(OP,'Fast food and restaurants count. If there are several registers, empty them all. Done first try with the Emerus.'),T('Ok_Mobile3194','Didn’t pop for me under 20 min when I used a taxi (fast travel).',1)]},
+{id:'coptow',c:'criminal',no:8,n:'Cop Tow',d:'Tow an occupied law enforcement vehicle for 1 mile without stopping.',h:['Use a stolen tow truck or your truck with a winch. Back into a police car with someone inside, hook it and drive.'],w:['copcar']},
+{id:'carjspree',c:'criminal',no:9,n:'Carjacking Spree',d:'Register or respray a stolen vehicle from 10 different manufacturers at a Pay ‘n’ Spray in under 30 minutes without dying or being arrested.',h:['Parked cars count here. Vice City has lots of cars and several Pay ‘n’ Sprays close together.','Steal at least ~300 ft/100 m away from the shop. Track the brand (top name in the stats window).'],t:[T(OP,'Avoid stealing people’s cars so you don’t get stars.')]},
+{id:'carjpro',c:'criminal',no:10,n:'Carjacking Pro',skip:1,d:'Earn $100,000 from selling stolen vehicles to any fence or Pay ‘n’ Spray in a day without dying or being arrested.',h:['Easiest during Randy’s Wish List: his cars pay up to ~$20,000 plus a condition bonus.','After his list, rotate expensive Vice City / Vice Beach cars through different Pay ‘n’ Sprays.'],t:[T(OP,'Do Randy’s final mission first to lift his hidden 75k limit. Sell expensive gang operation standout vehicles, or grab pricey cars in Capri.'),T(OP,'Big tip: get in an expensive car, tell Jason or Lucia to wait in it, grab another and tell them to follow you.'),T(OP,'Most cars sell for under $7,000. Better ones: Zorrusso 10k, ’64 Coquette 11k, Pfister ’88 Comet 15k.'),T('thetruebeluga','Got it without trying by doing Randy’s list missions back to back: about 8 cars cleared 100k.'),T('bov1156','Take Jason to Vespucci Island: 8k cars spawn there (sometimes 10k). Grab two, go to Randy’s, repeat; they respawn between trips.')]},
+// EXPLORATION
+{id:'waink',c:'exploration',no:1,n:'WAiNK Locations',d:'Scan any 4 landmarks, curiosities, or sculptures with WAiNK.',auto:1,h:['100% needs 100 WAiNK scans, so this comes along the way.']},
+{id:'sky',c:'exploration',no:2,n:'Skyscrapers',d:'Climb to the highest point of the 5 tallest skyscrapers in Vice-Dale County.',m:[vid.sky],h:['Easiest with a helicopter (Chapter 5 / post-story). No time limit.','Tequesta Retreat: Pegassi Residences helipad. Tequesta: tower east of Grand Majestic Gym (fly). Downtown: tower east of Mamma Cita’s Cafe. Bayside: AC units on the building SE of Jack of Hearts (fly). Washington Beach: helipad SE of Aichi Condominiums gym.']},
+{id:'cards',c:'exploration',no:3,n:'Collectible Cards',d:'Find 3 collectible cards in all 5 counties.',auto:1,h:['100% needs 15 of 18 card sets, so you’ll get this.']},
+{id:'encyclo',c:'exploration',no:4,n:'Encyclopedia',d:'Discover 100 animals, vehicles, and weapons.',auto:1,h:['Comes from the Vehicles, Weapons and Animals progress lists during 100%.']},
+{id:'uwdisc',c:'exploration',no:5,n:'Underwater Discoveries',d:'Locate and explore any 25 unusual sights on the ocean floor.',auto:1,h:['100% needs all 33 underwater discoveries.'],w:['blackhole','underwater']},
+{id:'rail',c:'exploration',no:6,n:'Rail Tour',d:'Take a 1 mile/1.6 kilometer train ride in each of the 5 counties in a day without skipping.',m:[ph.p4],h:['Board the Amloco Railway loop at Port Gellhorn or Waning Sands and let the game run: ~8 in-game hours / 30–40 real minutes. Don’t use Skip Journey.'],t:[T('TheAsianCow','Easy, but 40 minutes of just AFKing.'),T(OP,'Trains sometimes take forever to come. Saving and loading that save helps.')]},
+{id:'underwater',c:'exploration',no:7,n:'Underwater Treasures',skip:1,d:'Find 85 underwater treasures.',h:['Kenton’s treasure sets give 51 (counting the first story doubloons). The other 34+ are doubloons at underwater discovery sites.'],t:[T('TheAsianCow','Not difficult, just very tedious.')],w:['uwdisc']},
+{id:'blackhole',c:'exploration',no:8,n:'Black Hole Wrecks',d:'Find all 11 black hole wrecks.',auto:1,h:['Deep-hole underwater discoveries (scuba needed). Done along with the 33 discoveries for 100%.'],w:['uwdisc']},
+{id:'roadtrip',c:'exploration',no:9,n:'Road Trip',d:'Drive to every city and town in Leonida in a day without exiting your vehicle except to refuel.',m:[ph.p5],h:['“Refuel” means the Services option at a pump; you can never step out.','Use a sturdy car or truck, not a bike or fragile supercar. Entering a town’s map region counts.','Towns: Southwind, Key Lento, Hamlet, Watson Bay, Capri, Vice City, Vice Beach, Waning Sands, Belville, Ambrosia, Port Gellhorn, Grayson, Bonanza, Millport.'],t:[T(OP,'Photo 5 is missing BONANZA. Add it or the challenge won’t pop (spotted by Mrjtcooli).',1)]},
+{id:'helipad',c:'exploration',no:10,n:'Helipad Flyovers',skip:1,d:'Perform 100 foot/30.5 meter or lower flyover of all 41 Vice City and Vice Beach helipads in under 10 minutes.',h:['Hover almost right on top of each H; 100 ft is very low. A Sea Sparrow is nimble.','43 helipads can count, so hit them all. By area: Southside 1, Peacock Bay 5, Tequesta 12, Tequesta Retreat 2, Downtown 12, Rockridge 1, Crosstown 2, Washington Beach 5, Ocean Beach 2, Dalton Island 1.']},
+// FITNESS
+{id:'gym',c:'fitness',no:1,n:'Gym Member',d:'Become a member at any gym.',auto:1,h:['Gyms show on the Vice-Dale map once it’s unfogged; pay for a membership.']},
+{id:'foot',c:'fitness',no:2,n:'Foot Travel',d:'Travel 5 miles/8 kilometers on foot in a day.',h:['Waning Sands Run covers about half. Keep running after it.'],w:['waning']},
+{id:'procyc',c:'fitness',no:3,n:'Pro Cyclist',d:'Cycle 15 miles/24 kilometers in a day.',h:['Southwind Cycle covers about 3/4. Keep riding after it.'],t:[T(OP,'Attempt Southwind Cycle; even if you fail, finish the last miles for Pro Cyclist.')],w:['southwind']},
+{id:'proswim',c:'fitness',no:4,n:'Pro Swimmer',skip:1,d:'Swim 3 miles/4.9 kilometers in a day.',h:['Tequesta Swim covers a bit under half. Keep swimming after it.'],t:[T(OP,'Grab some scuba gear. Easy but boring if you have time to kill.')],w:['tequesta']},
+{id:'balanced',c:'fitness',no:5,n:'Balanced Workout',d:'Complete a workout on each type of gym equipment in a day.',m:[ph.p6],h:['Only possible as Lucia in Chapter 5 / post-story: Tire Flips are only at the Pegassi Residences penthouse, the EZ Bar only on the Ajax Gym trauma floor.','Penthouse: kettlebell swings, tire flips, bench press, deadlifts, squats, curls, shoulder press, pull-ups, dips. Ajax trauma floor: leg press, hip thrusts, EZ bar, chest flys, lat pulldowns, leg extensions, cable crossovers. Either: treadmill, exercise bike, punching bag.'],t:[T(OP,'Tire flip is at the Chapter 5 home gym.')]},
+{id:'strength',c:'fitness',no:6,n:'Strength Regime',d:'Maintain Strength Level 4 with Jason and Lucia simultaneously for 5 consecutive days.',h:['Work out together (have your partner hang out with you); one session counts for both.','At max level you can miss two workout periods without dropping, so one workout in 5 days can be enough.'],t:[T(OP,'Easy in the Chapter 5 home gym: workout, kitchen, sleep, repeat. Someone said level 5 works too.')],w:['cardio']},
+{id:'cardio',c:'fitness',no:7,n:'Cardio Regime',d:'Maintain Cardio Level 4 with Jason and Lucia simultaneously for 5 consecutive days.',h:['Same method as Strength Regime: work out together daily.'],w:['strength']},
+{id:'waning',c:'fitness',no:8,n:'Waning Sands Run',d:'Travel from the gate of the Tip pier to Waning Sands on foot in under 13 minutes without taking damage.',m:[vid.run],h:['Takes ~10–12 min, so little slack. Max stamina; alternate sprint and jog.','Main danger is cars: stay on sidewalks. It pops halfway across the drawbridge into Waning Sands.'],w:['foot']},
+{id:'tequesta',c:'fitness',no:9,n:'Tequesta Swim',d:'Swim from Tequesta Retreat to Starfish Island in under 15 minutes.',m:[vid.run],h:['~10 min with max stamina; alternate fast and slow.','Swim round the east side of Waxman Island and under the bridge; there’s no straight path.'],w:['proswim']},
+{id:'southwind',c:'fitness',no:10,n:'Southwind Cycle',skip:1,d:'Ride a bicycle from Williams Guest House in Grayson to Chicky’s Tiki Bar in Southwind without falling off in under 22 minutes.',m:[vid.aero],h:['Use a road bike: there’s an Endurex Aerobike in the covered area behind a house east of Ledford Motorcycle Workshop.','Waypoint Chicky’s Tiki Bar and follow the highway. Ride with traffic; watch cars merging. ~20 min on a road bike.'],t:[T('Jayjayhighroller','The Aerobike is where the Old School Gauntlet spawns, under a carport, in the backyard less than half a mile from the start.'),T(OP,'PRO TIP: push forward on the left stick, your character leans forward and picks up more speed.')],w:['procyc']},
+// SHOPPING
+{id:'modder5',c:'shopping',no:1,n:'Vehicle Modder',d:'Make 5 modifications to your vehicle using a mod shop.',h:['Any 5 mods at a mod shop.']},
+{id:'grocery',c:'shopping',no:2,n:'Grocery Shopper',d:'Spend over $250 at convenience stores or liquor stores in a day.',h:['Buy Pindayho Beer 6-packs ($20) at a liquor store two at a time and drop them; 13 = $260.']},
+{id:'wellarmed',c:'shopping',no:3,n:'Well Armed',d:'Buy 3 sidearms and 3 longarms from Ammu-Nation.',h:['Any 3 of each.'],w:['stylish','heavy']},
+{id:'groomed',c:'shopping',no:4,n:'Well Groomed',d:'Spend over $1,000 at barbershops, hairdressers, or salons.',h:['You pay every time you apply a hairstyle, so swap between two until you pass $1,000.']},
+{id:'stylish',c:'shopping',no:5,n:'Stylishly Armed',d:'Buy cosmetic upgrades for 5 sidearms and 5 longarms at Ammu-Nation.',h:['Modify › Cosmetics: palettes, part colors or wraps on 5 weapons of each type.'],w:['wellarmed']},
+{id:'dressed',c:'shopping',no:6,n:'Well Dressed',d:'Spend over $5,000 on clothing.',h:['Clothes are one-time buys; Ferruccio Tucci in Ocean Beach has $2,000+ items.']},
+{id:'customride',c:'shopping',no:7,n:'Custom Ride',d:'Spend over $20,000 on a single mod shop visit.',h:['On a high-end car, Pro Build › Full Kit does it in one go.'],w:['serious']},
+{id:'heavy',c:'shopping',no:8,n:'Heavily Armed',d:'Spend over $50,000 at Ammu-Nations.',auto:1,h:['Cumulative. Buying weapons and variants gets you there.']},
+{id:'serious',c:'shopping',no:9,n:'Serious Modder',d:'Spend over $125,000 at mod shops.',h:['Cumulative. A handful of fully upgraded high-end cars late game.'],w:['customride']},
+{id:'nestegg',c:'shopping',no:10,n:'Nest Egg',d:'Bank $1,500,000 in your BuckMe checking account.',h:['Needs BuckMe Premium ($2M limit), given at the start of Chapter 4. It’s the balance at one time.','Bank vaults (end of Chapter 4) pay $100,000+. Do this before spending on the other shopping challenges.']},
+// SPORTS
+{id:'bballrookie',c:'sports',no:1,n:'Basketball Rookie',d:'Score a basketball shot at 3 different hoops in a day.',auto:1,h:['Courts under the highway between Salton and Tequesta have 4 hoops in one spot.'],w:['basket']},
+{id:'golfrookie',c:'sports',no:2,n:'Golf Rookie',skip:1,d:'Play 18 holes at either King Gator or Frontier Adventure Golf in under 30 minutes, finishing with a score of 3 under par or less.',h:['Not Dino Golf. Practice the course once or twice first.','Combine with Golf Pro: finish this course, then do the other one the same day.'],w:['golfpro','holeinone']},
+{id:'bballstreak',c:'sports',no:3,n:'Basketball Streak',d:'Make 10 basketball shots in a row in under 2 minutes.',h:['Use a hoop with free-throw markings, aim at the center of the backboard square, and release when the outer circle is in the middle of the pink circle.']},
+{id:'poolstreak',c:'sports',no:4,n:'Pool Streak',d:'Win a game of pool at 3 different locations in a day without losing or quitting.',m:[vid.pool],h:['3 wins straight, no save-reloading. Play the 100% pool opponents or your partner at open tables.'],t:[T(OP,'I recommend you do something else.'),T('lq66','Save & reload DOESN’T WORK for the 3 pool matches. Ended up playing pool for 6 hours.',1)],w:['triplebank','8ball']},
+{id:'bballtour',c:'sports',no:5,n:'Basketball Tour',d:'Score a basketball shot in every county.',auto:1,h:['Comes with the 90/100 hoops for 100%.'],w:['basket']},
+{id:'golfpro',c:'sports',no:6,n:'Golf Pro',skip:1,d:'Play 18 holes at both King Gator and Frontier Adventure Golf in a day, finishing with a par score or less.',h:['Do Golf Rookie first, then the other course within the same in-game day.'],t:[T('lq66','Save & reload doesn’t work for Golf Pro either.',1)],w:['golfrookie','holeinone']},
+{id:'triplebank',c:'sports',no:7,n:'Triple Bank',d:'Bank the cue ball off 3 rails before potting a shot.',m:[vid.pool],h:['When a ball sits near a pocket, line up a shot that hits three cushions first.'],w:['poolstreak','8ball']},
+{id:'basket',c:'sports',no:8,n:'Basketball Pro',d:'Score a basketball shot at all 100 hoops in Leonida.',h:['100% already needs 90 of 100; just add the last 10.'],t:[T(OP,'The prison hoops are the worst. Take a helicopter, parachute into the court and shoot before the cops show up. Bring body armor and adrenaline.')],w:['bballtour','bballrookie']},
+{id:'8ball',c:'sports',no:9,n:'8-Ball Break',d:'Win a game of pool by sinking the 8-ball on break.',m:[vid.pool],h:['Pure RNG. Move the cue ball almost to the side rail, aim at one of the two balls behind the front ball, full power.','Failed? Put the cue back on the rack and pick it up again to reset.'],t:[T(OP,'All the pool ones are either RNG or skill, sadly.')],w:['poolstreak','triplebank']},
+{id:'holeinone',c:'sports',no:10,n:'Double Hole In One',skip:1,d:'Get a hole in one twice in a row in a single game, at either King Gator or Frontier Adventure Golf.',h:['Not Dino Golf. If it doesn’t happen during the other golf challenges, keep retrying on your favorite course.'],w:['golfrookie','golfpro']},
+// SURVIVAL
+{id:'gators',c:'survival',no:1,n:'Alligator Kills',d:'Kill 3 wild alligators.',auto:1,h:['Bret’s Target Decks need 2; one more in any swamp.']},
+{id:'bigfish',c:'survival',no:2,n:'Big Fish',d:'Catch a fish weighing 20 pounds or more.',auto:1,h:['Cal’s “Catch a Bigger Fish” steps 4–5 require 20 lb+ fish.']},
+{id:'marksman1',c:'survival',no:3,n:'Marksman',d:'Earn a medal at both shooting ranges in a day.',h:['Do an early, easy event at each range.'],w:['marksman']},
+{id:'catch',c:'survival',no:4,n:'Catch of the Day',d:'Catch 3 fish using each type of lure in a day.',m:[vid.catch],h:['The large lures unlock after Cal’s “Catch a Bigger Fish”. Then fish one freshwater and one saltwater spot.'],t:[T(OP,'Fly a Sea Sparrow to your spot, land, climb on top of the helicopter and fish from there.'),T(OP,'Lake Leonida: 3 small fresh, 3 medium fresh, 3 candy fish. Then the sea: 3 small, 3 medium and 3 large saltwater.')],w:['angler','proangler']},
+{id:'zoologist',c:'survival',no:5,n:'Zoologist',d:'Study 20 different animal species.',auto:1,h:['Killing and picking up/sending animals for Bret’s Target Decks counts.']},
+{id:'angler',c:'survival',no:6,n:'Angler',d:'Catch 4 different species of fish in under 6 minutes.',m:[vid.angler],h:['Freshwater spots are smaller, so reeling is faster. Try 2 fish per lure type.'],t:[T(OP,'Pretty free: caught 2 small, one medium and a candy fish at the spot in the video.')],w:['catch']},
+{id:'marksman',c:'survival',no:7,n:'Pro Marksman',d:'Earn a gold medal in the Master challenge for 3 different shooting range events in a row without failing or quitting.',m:[vid.marks],h:['Not every event has Master. After the 100% golds, replay your 3 easiest.'],t:[T(OP,'Market, then Cops N Robbers, then Aliens (Aliens can be hard, so you could do them first; Market is easy to fail). Aliens: 2 body, one headshot.'),T(OP,'Weapons: pistol Girardi ES9, sniper rifle Fairview FF-SR.'),T('Actual-Ad7224','Turn off adaptive trigger resistance, set response curve to linear, sensitivity 2–3, and turn on High Contrast Shaders.'),T('ThePickledPickle','Saving after each gold and reloading on a fail worked for me (others say it doesn’t).',1)],w:['marksman1']},
+{id:'huntspree',c:'survival',no:8,n:'Hunting Spree',d:'Kill a boar, rattlesnake, and a panther in under 15 minutes without taking damage from enemies or animals.',m:[ph.p7],h:['North Kelly County hunting area (Bret’s Deck #5): a black panther usually sits north of the road by the hunting stand, boars are common.','Rattlesnakes spawn in that forest too, or check Deck #4 areas. Watch for charging boars and black bears.'],t:[T(OP,'Panther first, save the boar for last. High Contrast Shaders help.')],w:['legend']},
+{id:'proangler',c:'survival',no:9,n:'Pro Angler',skip:1,d:'Catch every species of fish.',h:['Fishing rod is in the bottom-right inventory slot. Buy every lure at Ammu-Nations with the fish icon (after Cal’s missions).'],t:[T('TheAsianCow','Not difficult, but frustratingly tedious.')],w:['catch']},
+{id:'legend',c:'survival',no:10,n:'Legendary Hunter',d:'Kill all 8 unique animals.',h:['The 8 Snapmatic animals unlock through Bret’s Target Decks: 3 in the final decks, 5 when Bret texts Jason.'],t:[T(OP,'Decks #12, #13 and #14 give the last 3. BIG TIP: Settings → Display → 12/12 High Contrast Shaders.')],w:['huntspree']},
+// VEHICLE
+{id:'vehdisc',c:'vehicle',no:1,n:'Vehicle Discovery',d:'Examine or discover 6 different vehicles.',auto:1,h:['Driving or WAiNK-scanning a vehicle counts. Unmissable.']},
+{id:'wheelie',c:'vehicle',no:2,n:'Wheelie',d:'Perform a wheelie for 0.25 miles/0.4 kilometers.',h:['Use a dirt bike (road bikes wobble at speed) on a long straight.'],t:[T(OP,'Go to the airport.')]},
+{id:'winstreak',c:'vehicle',no:3,n:'Winning Streak',d:'Get 1st place in any 3 races using a muscle car, a sports car, and a supercar.',h:['Not in a row, retries are fine. Check each car’s class and win Vice City races while doing 100%.'],w:['rally']},
+{id:'throttled',c:'vehicle',no:4,n:'Throttled',d:'Maintain a speed of over 100 mph/161 kph in a motor vehicle for 2 miles/3.2 kilometers.',h:['Easiest on a fast bike on the straight highway through Waning Sands.'],w:['topspeed']},
+{id:'drawbridge',c:'vehicle',no:5,n:'Drawbridge Jump',d:'Jump a vehicle more than 100 feet/31 meters over a drawbridge 3 times without exiting the vehicle.',m:[vid.veh],h:['Bayside ↔ Washington Beach (Penmarch Isle) bridge: wide, long straights.','Break into the control building (NE corner), knock out the worker, raise the bridge about halfway, then jump back and forth 3 times (a bike helps).']},
+{id:'topspeed',c:'vehicle',no:6,n:'Top Speed',d:'Hit a speed of 175 mph/282 kph in a car, truck, or on a motorcycle.',h:['High-end car or bike with full performance and boost upgrades; long straight, then boost.'],w:['throttled']},
+{id:'trainland',c:'vehicle',no:7,n:'Train Landing',d:'Touch down a flying airplane on a moving train without destroying the aircraft.',m:[vid.veh],h:['Plane from the airfield south of Hamlet. Track from Southside (Vice City) to Capri has trains both ways; westbound has fewer bridges.','Fly behind, match speed, land on top and stop. Crashed? Load the autosave.']},
+{id:'oceanarium',c:'vehicle',no:8,n:'Oceanarium Jump',d:'Jump out of an aircraft from a height of 0.5 miles/0.8 kilometers or more, and parachute into the Vice City Oceanarium orca tank or dolphin tank without dying.',m:[vid.veh],h:['Oceanarium is in Catalan Key; the big middle tank is easiest. 0.5 mi is just under the red height limit (height shows by the minimap).','Hover above in a helicopter, skydive most of the way, open late, then drop fast right over the tank.']},
+{id:'rally',c:'vehicle',no:9,n:'Rally Winner',d:'Get 3 consecutive 1st place race wins in a single day at Thrillbilly Mud Club, Gellhorn International Raceway, and Boone Speedway without quitting or restarting.',h:['One win per track (not 3 each). You can retry the first race freely; after the first win, no retries.','Order: Gellhorn (hardest) → Thrillbilly → Boone (easiest).'],t:[T(OP,'Gellhorn: Superbikes Short Loop CCW, Alvino V1 (hardest). Thrillbilly: Skid Loop, Sunset Sanchez (medium). Boone: Oval, Sunset Sanchez (easy). Kick people off bikes with Square.'),T('Actual-Ad7224','A fully upgraded Western Sandblasted Cliffhanger has like 2x the stats of anyone else at Thrillbilly / Boone.'),T('thetruebeluga','Win anything at Gellhorn, then the oval loops at Thrillbilly and Boone; no need for the long tracks. Rubber banding is weaker on ovals.'),T('Ok_Mobile3194','Save & reload doesn’t work between races (tested).',1)],w:['winstreak']},
+{id:'trainjump',c:'vehicle',no:10,n:'Train Jump',d:'Jump a motorcycle 75 feet/23 meters or more and land on a moving train twice in 20 minutes.',m:[vid.veh],h:['Manifest Canyon (Kelly County), on the mountain above the tunnel by the map label. Wait for a train and ride off.','The oncoming train on the left track is easier; one every ~5 min. Use Focus mid-air to slow time.'],t:[T(OP,'Trains sometimes take forever. Saving and loading that save helps.')]}
+];
+const REC=["helipad", "trainjump", "holeinone", "8ball", "trainland", "coptow", "rally", "triplebank", "stickup", "proangler", "legend", "marksman"];
+L.forEach(x=>{x.rec=REC.includes(x.id);x.m=x.m||[];x.t=x.t||[];x.h=x.h||[];x.w=x.w||[]});
+const byId=Object.fromEntries(L.map(x=>[x.id,x]));
+const FR={
+ combat:'M50 7L93 50L50 93L7 50Z',
+ criminal:'M50 8L86 20V47C86 71 69 85 50 93C31 85 14 71 14 47V20Z',
+ exploration:'M50 94L34 76A35 35 0 1 1 66 76Z',
+ fitness:'M50 8L86 25V91L50 75L14 91V25Z',
+ shopping:'M24 10H76L90 24V76L76 90H24L10 76V24Z',
+ sports:'M50 8A42 42 0 1 1 49.9 8Z',
+ survival:'M50 6L88 28V72L50 94L12 72V28Z',
+ vehicle:'M50 8L90 30L82 88H18L10 30Z'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function icon(x){
+ const [g,t]=IC[x.id]||['circle-dot',0];const gl=GLY[g]||'';
+ const s=t?'translate(20 17) scale(2.1)':'translate(24.8 20) scale(2.1)';
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fg-${x.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9bb8c"/><stop offset=".5" stop-color="#c77ee6"/><stop offset="1" stop-color="#a24fd0"/></linearGradient></defs>
+ <path d="${FR[x.c]}" fill="none" stroke="url(#fg-${x.id})" stroke-width="5" stroke-linejoin="round" stroke-dasharray="230 18" transform="translate(50 45) scale(.82) translate(-50 -50)"/>
+ <g transform="${s}" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(.9 .9)" stroke="#a24fd0" stroke-width="2.2">${gl}</g><g stroke="#f7eefc" stroke-width="1.9">${gl}</g></g>
+ ${t===1?'<g transform="translate(70 66)"><circle r="15" fill="#2a1438" stroke="#f7eefc" stroke-width="3.2"/><circle r="9" fill="none" stroke="#c77ee6" stroke-width="2.4"/><path d="M0 -5V0L4 3" stroke="#f7eefc" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="-3" y="-21" width="6" height="5" fill="#f7eefc"/></g>':t===2?'<g transform="translate(70 66)"><circle r="15" fill="#2a1438" stroke="#f7eefc" stroke-width="3.2"/><circle r="4" fill="#c77ee6"/><path d="M-15 -1H15M0 4V15" stroke="#f7eefc" stroke-width="3"/></g>':''}
+ </svg>`;
+}
+let st={done:{},cat:'combat',f:'all',sel:{}};
+const KEY='gta6-challenges-v1';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st.done=s.done||{};if(s.cat&&CATS.some(c=>c.k===s.cat))st.cat=s.cat;if(['all','todo'].includes(s.f))st.f=s.f;st.guide=!!s.guide;st.sel=s.sel||{}}}catch(e){}
+for(const k in st.done)if(!byId[k])delete st.done[k];
+let pushRemote=()=>{};
+const save=()=>{pushRemote();try{localStorage.setItem(KEY,JSON.stringify({done:st.done,cat:st.cat,f:st.f,sel:st.sel,guide:st.guide}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const nDone=c=>L.filter(x=>(!c||x.c===c)&&st.done[x.id]).length;
+const vis=()=>L.filter(x=>x.c===st.cat).filter(x=>st.f!=='todo'||!st.done[x.id]||x.id===st.keep);
+const media=m=>m.t==='v'
+ ?`<a class="mc" href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${m.thumb}" alt="" loading="lazy"><span class="pl"></span><span class="lb">${esc(m.label)}</span></a>`
+ :m.thumb?`<button class="mc" data-zoom="${m.thumb}" data-cap="${esc(m.label)}" data-full="${esc(m.url)}"><img src="${m.thumb}" alt="" loading="lazy"><span class="lb">${esc(m.label)}</span></button>`
+ :`<a class="mc ph" href="${esc(m.url)}" target="_blank" rel="noopener"><span>${esc(m.label)}<small>Open photo ↗</small></span></a>`;
+
+function cur(){const v=vis();let id=st.sel[st.cat];if(!v.some(x=>x.id===id))id=v[0]?.id;return id}
+
+function renderTabs(){
+ $('tabs').innerHTML=CATS.map(c=>`<button class="tab cond" role="tab" data-cat="${c.k}" aria-selected="${st.cat===c.k}">${c.n}<small>${nDone(c.k)}/10</small></button>`).join('');
+ $('tabs').querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ $('hide').setAttribute('aria-pressed',st.f==='todo');
+}
+function renderGrid(){
+ const v=vis(),id=cur();
+ $('grid').innerHTML=v.length?v.map(x=>`<button class="tile${st.done[x.id]?' done':''}" role="option" data-id="${x.id}" aria-selected="${x.id===id}" aria-label="${esc(x.n)}${st.done[x.id]?', completed':''}" tabindex="${x.id===id?0:-1}">${icon(x)}${x.rec&&!st.done[x.id]?'<span class="rk" title="Recommended to skip"></span>':''}<span class="tlab">${esc(x.n)}</span></button>`).join(''):'<div class="empty">Nothing here with this filter.</div>';
+ const i=v.findIndex(x=>x.id===id);
+ $('selno').textContent=v.length?i+1:0;$('ofn').textContent=v.length;
+ const d=nDone(st.cat);$('cdone').textContent=`${d} of 10 completed`;$('cbar').style.width=d*10+'%';
+}
+function renderPanel(){
+ const id=cur();if(!id){$('panel').innerHTML='';return}
+ const x=byId[id],c=CATS.find(c=>c.k===x.c),d=!!st.done[id];
+ $('panel').innerHTML=`<div class="ptag cond">${c.n} #${x.no}</div><h2 class="ptitle cond">${esc(x.n)}</h2>
+ <p class="pdesc">${esc(x.d)}</p>
+ ${x.auto||x.skip||x.rec?`<div class="tags">${x.auto?'<span class="tg auto">● Comes with 100%</span>':''}${x.rec?'<span class="tg rec">▲ Recommended to skip: needs precise execution or good RNG</span>':''}${x.skip&&!x.rec?'<span class="tg skip">● Skip candidate (OP skipped / long grind)</span>':''}</div>`:''}
+ <button class="comp" id="comp" aria-pressed="${d}"><b>Completed</b><span class="cb"></span></button>
+ ${x.w.length||x.m.length||x.h.length||x.t.length?`<div class="guide">`:''}
+ ${x.w.length?`<div class="sec"><h3>Do with</h3><div class="with">${x.w.map(i=>`<button data-go="${i}" class="${st.done[i]?'ok':''}">${st.done[i]?'✓ ':''}${esc(byId[i].n)}</button>`).join('')}</div></div>`:''}
+ ${x.m.length?`<div class="sec"><h3>Videos &amp; photos</h3><div class="strip">${x.m.map(media).join('')}</div></div>`:''}
+ ${x.h.length?`<div class="sec"><h3>How to</h3><ul class="how">${x.h.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>`:''}
+ ${x.t.length?`<div class="sec"><h3>Community tips</h3>${x.t.map(t=>`<div class="tip${t.warn?' warn':t.who===OP?' op':''}"><i>${esc(t.who)}</i>${esc(t.text)}</div>`).join('')}</div>`:''}
+ ${x.w.length||x.m.length||x.h.length||x.t.length?'</div>':''}`;
+}
+function renderTop(){
+ const n=nDone();$('otot').textContent=n;
+ $('ogoal').textContent=n>=70?'· 100% reached ✓':`· ${70-n} more for 100% (needs 70)`;
+}
+function render(){renderTabs();renderGrid();renderPanel();renderTop()}
+let lastTap={};
+function select(id,focus,scroll){if(st.keep&&st.keep!==id){st.keep=null;if(st.f==='todo'){st.sel[st.cat]=id;save();renderGrid();renderPanel();return}}st.sel[st.cat]=id;save();document.querySelectorAll('#grid .tile').forEach(b=>{const on=b.dataset.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});const v=vis();$('selno').textContent=v.findIndex(x=>x.id===id)+1;renderPanel();if(focus)document.querySelector(`.tile[data-id="${id}"]`)?.focus();if(scroll&&innerWidth<=900)$('panel').scrollIntoView({behavior:'smooth',block:'start'})}
+function toggle(id){st.keep=id;if(st.done[id])delete st.done[id];else st.done[id]=1;save();render();document.querySelector(`.tile[data-id="${id}"]`)?.focus({preventScroll:true})}
+function setCat(k){st.cat=k;save();render()}
+function step(dc){const i=CATS.findIndex(c=>c.k===st.cat);setCat(CATS[(i+dc+CATS.length)%CATS.length].k)}
+function go(id){const x=byId[id];st.cat=x.c;st.f='all';st.sel[x.c]=id;save();render();document.querySelector(`.tile[data-id="${id}"]`)?.focus({preventScroll:true});$('panel').scrollIntoView({behavior:'smooth',block:'start'})}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.tile');if(t){const id=t.dataset.id,now=Date.now();if(lastTap.id===id&&now-lastTap.t<400){lastTap={};toggle(id);return}lastTap={id,t:now};select(id,false,false);return}
+ if(e.target.closest('#comp')){toggle(cur());return}
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const tb=e.target.closest('[data-cat]');if(tb){setCat(tb.dataset.cat);return}
+ if(e.target.closest('#hide')){st.f=st.f==='todo'?'all':'todo';st.keep=null;save();render();return}
+ if(e.target.closest('#more')){st.guide=!st.guide;save();renderPanel();return}
+ const z=e.target.closest('[data-zoom]');if(z){$('lbxI').src=z.dataset.zoom;$('lbxP').innerHTML=esc(z.dataset.cap)+` · <a href="${esc(z.dataset.full)}" target="_blank" rel="noopener">full size ↗</a>`;$('lbx').classList.add('on');$('lbxX').focus();return}
+});
+
+
+$('lbx').addEventListener('click',e=>{if(e.target.id==='lbx'||e.target.id==='lbxX')$('lbx').classList.remove('on')});
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('lbx').classList.remove('on');closeDlg();return}
+ if($('dlg').classList.contains('on'))return;
+ if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key.toLowerCase();
+ if(k==='q'){step(-1);e.preventDefault();return}
+ if(k==='e'){step(1);e.preventDefault();return}
+ const inGrid=e.target.closest('#grid');
+ if(!inGrid)return;
+ const v=vis(),i=v.findIndex(x=>x.id===cur());
+ const mv={arrowleft:-1,arrowright:1,arrowup:-4,arrowdown:4}[k];
+ if(mv!==undefined){const j=i+mv;if(j>=0&&j<v.length)select(v[j].id,true);e.preventDefault()}
+ else if(k===' '||k==='enter'){toggle(v[i].id);e.preventDefault()}
+});
+
+const ORDER=L.map(x=>x.id);
+const enc=()=>{let bits='';ORDER.forEach(id=>bits+=st.done[id]?'1':'0');let h='';for(let i=0;i<bits.length;i+=4)h+=parseInt(bits.slice(i,i+4).padEnd(4,'0'),2).toString(16);return 'GTA6-'+h.toUpperCase()};
+const dec=c=>{const m=String(c).trim().toUpperCase().match(/^GTA6-([0-9A-F]{20})$/);if(!m)return null;const bits=[...m[1]].map(ch=>parseInt(ch,16).toString(2).padStart(4,'0')).join('');const d={};ORDER.forEach((id,i)=>{if(bits[i]==='1')d[id]=1});return d};
+let mode='';
+const openDlg=m=>{mode=m;$('dlgM').textContent='';$('dlgM').className='msg';
+ if(m==='exp'){$('dlgT').textContent='Export progress';$('dlgP').textContent=`Copy this code and import it on another device or browser. It holds your ${nDone()} completed challenges.`;$('dlgTx').value=enc();$('dlgTx').readOnly=true;$('dlgA').textContent='Copy code'}
+ else{$('dlgT').textContent='Import progress';$('dlgP').textContent='Paste a code from Export. It replaces the progress saved in this browser.';$('dlgTx').value='';$('dlgTx').readOnly=false;$('dlgA').textContent='Import'}
+ $('dlg').classList.add('on');setTimeout(()=>{$('dlgTx').focus();if(m==='exp')$('dlgTx').select()},30)};
+const closeDlg=()=>$('dlg').classList.remove('on');
+$('expBtn').onclick=()=>openDlg('exp');$('impBtn').onclick=()=>openDlg('imp');
+$('dlgC').onclick=closeDlg;$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+$('dlgA').onclick=async()=>{
+ if(mode==='exp'){try{await navigator.clipboard.writeText($('dlgTx').value);$('dlgM').textContent='Copied ✓'}catch(e){$('dlgTx').select();$('dlgM').textContent='Select the code and copy it (Ctrl/Cmd+C)'}}
+ else{const d=dec($('dlgTx').value);if(!d){$('dlgM').textContent='That code doesn’t look right.';$('dlgM').className='msg err';return}
+  st.done=d;save();render();$('dlgM').textContent=`Imported ✓ ${Object.keys(d).length} completed`;setTimeout(closeDlg,900)}};
+
+/* cross-device sync via Claude (only when the page runs in Claude and the viewer is signed in) */
+(async()=>{
+ if(!window.claude||!window.claude.use)return;
+ let db,user,id;
+ try{db=await window.claude.use('db');user=await window.claude.use('user');if(!db||!user)return;id=await user.id();if(!id)return}catch(e){return}
+ const ref=db.doc('data/users/'+id+'/progress');
+ const same=(a,b)=>{const ka=Object.keys(a).sort().join(),kb=Object.keys(b).sort().join();return ka===kb};
+ let ready=false,writing=false,pending=false,last=null;
+ const write=async()=>{if(!ready)return;if(writing){pending=true;return}
+  const done={...st.done};if(last&&same(last,done))return;writing=true;
+  try{await ref.set({done,ts:Date.now()});last=done;$('sync').textContent='Synced across your devices';$('sync').className='sync on'}
+  catch(e){$('sync').textContent='Saved in this browser (sync unavailable)';$('sync').className='sync'}
+  writing=false;if(pending){pending=false;write()}};
+ pushRemote=()=>{write()};
+ ref.onSnapshot(snap=>{
+  if(snap.exists){const r=(snap.data()||{}).done||{};const d={};for(const k in r)if(byId[k])d[k]=1;
+   last=d;if(!same(d,st.done)){st.done=d;try{localStorage.setItem(KEY,JSON.stringify({done:st.done,cat:st.cat,f:st.f,sel:st.sel}))}catch(e){}render()}
+   ready=true;$('sync').textContent='Synced across your devices';$('sync').className='sync on'}
+  else if(!snap.metadata||!snap.metadata.fromCache){ready=true;write()}
+ },()=>{$('sync').textContent='Saved in this browser';$('sync').className='sync'});
+})();
+addEventListener('claude:export',e=>e.detail.setRows('#grid',L.map(x=>({Category:CATS.find(c=>c.k===x.c).n,'#':x.no,Challenge:x.n,Description:x.d,Completed:st.done[x.id]?'yes':'no',Auto:x.auto?'yes':'','Skip candidate':x.skip?'yes':'','Do with':x.w.map(i=>byId[i].n).join(', '),'How to':x.h.join(' '),Tips:x.t.map(t=>t.who+': '+t.text).join(' | '),Media:x.m.map(m=>m.label+' '+m.url).join(' | ')}))));
+const start=d=>{if(d&&d.done)st={...st,...d};render()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</div>
+</body>
+</html>
