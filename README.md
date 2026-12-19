@@ -17,7 +17,7 @@ To move your progress to another device or browser, use **Export** (copy the cod
 
 ## Run it on GitHub Pages
 
-1. Create a new repository and upload everything in this folder (keep the `m/` folder next to `index.html`).
+1. Create a new repository and upload `index.html` (all images are built into it) and this README.
 2. In the repo go to **Settings → Pages**.
 3. Under **Build and deployment** choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
 4. After a minute the page is live at `https://<your-username>.github.io/<repo-name>/`.
